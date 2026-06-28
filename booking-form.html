@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Form</title>
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<style>
+    body { background-color: #f8f9fa; color: #333; }
+    .container { max-width: 600px; margin-top: 50px; }
+    h2 { margin-bottom: 30px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Book Your Trip</h2>
+    <form id="bookingForm">
+        <input type="hidden" id="place" name="place" value="<?php echo isset($_GET['place']) ? $_GET['place'] : ''; ?>">
+
+        <div class="mb-3">
+            <label for="name" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="name" name="name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email address" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="phone" class="form-label">Phone Number</label>
+            <input type="text" class="form-control" id="phone" name="phone" placeholder="Enter your phone number" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="date_from" class="form-label">Start Date</label>
+            <input type="date" class="form-control" id="date_from" name="date_from" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="date_to" class="form-label">End Date</label>
+            <input type="date" class="form-control" id="date_to" name="date_to" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Book Now</button>
+    </form>
+
+    <div id="confirmation" class="mt-3" style="display:none;">
+        <div class="alert alert-success">
+            Your booking request has been received! Your trip is confirmed and we will contact you soon.
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+    e.preventDefault(); // Prevent form reload
+    document.getElementById("bookingForm").style.display = "none";
+    document.getElementById("confirmation").style.display = "block";
+});
+</script>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

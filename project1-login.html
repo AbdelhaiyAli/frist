@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Sign Up - Egypt Tour</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; background: #f8f9fa; }
+        .auth-container { background: #fff; padding: 40px; border-radius: 10px; box-shadow: 0 0 15px rgba(0,0,0,0.2); width: 100%; max-width: 400px; }
+        h2 { margin-bottom: 20px; text-align: center; }
+        .toggle-btn { cursor: pointer; color: #0d6efd; text-decoration: underline; }
+        .social-btn { width: 100%; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="auth-container">
+    <h2 id="form-title">Login</h2>
+    <form id="auth-form" action="#" method="POST">
+        <div class="mb-3">
+            <label for="email" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="email" placeholder="Enter email" required>
+        </div>
+        <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" id="password" placeholder="Password" required>
+        </div>
+        <div class="d-grid gap-2 mb-3">
+            <button type="submit" class="btn btn-primary rounded-pill" id="submit-btn">Login</button>
+        </div>
+    </form>
+    
+    <p class="mt-3 text-center">
+        <span id="toggle-text">Don't have an account? </span><span class="toggle-btn" id="toggle-btn">Sign Up</span>
+    </p>
+</div>
+
+<script>
+const toggleBtn = document.getElementById('toggle-btn');
+const formTitle = document.getElementById('form-title');
+const submitBtn = document.getElementById('submit-btn');
+const toggleText = document.getElementById('toggle-text');
+let isLogin = true;
+
+toggleBtn.addEventListener('click', () => {
+    isLogin = !isLogin;
+    if(isLogin){
+        formTitle.textContent = 'Login';
+        submitBtn.textContent = 'Login';
+        toggleText.textContent = "Don't have an account? ";
+        toggleBtn.textContent = 'Sign Up';
+    } else {
+        formTitle.textContent = 'Sign Up';
+        submitBtn.textContent = 'Sign Up';
+        toggleText.textContent = 'Already have an account? ';
+        toggleBtn.textContent = 'Login';
+    }
+});
+</script>
+<script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

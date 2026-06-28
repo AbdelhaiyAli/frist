@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Trip</title>
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<section id="booking" class="py-5">
+  <div class="container" style="max-width:600px;">
+    <h2 class="text-center mb-4">Book Your Trip</h2>
+
+    <form id="bookingForm">
+      <div class="mb-3">
+        <label for="placeSelect" class="form-label">Select Trip Place</label>
+        <select id="placeSelect" class="form-select" required>
+          <option value="" disabled selected>Select Trip Place</option>
+          <option value="pyramids">Pyramids</option>
+          <option value="luxor">Luxor & Aswan</option>
+          <option value="museums">Museums</option>
+          <option value="islamic">Islamic Sites</option>
+          <option value="christian">Christian Sites</option>
+          <option value="jewish">Jewish Sites</option>
+          <option value="sharm">Sharm El Sheikh</option>
+          <option value="hurghada">Hurghada</option>
+          <option value="dahab">Dahab</option>
+          <option value="siwa">Siwa Oasis</option>
+          <option value="safaga">Safaga</option>
+          <option value="sokhna">Ain Sokhna</option>
+          <option value="ras">Ras Mohammed</option>
+          <option value="nabq">Nabq</option>
+          <option value="wadi">Wadi El Gemal</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="name" class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="name" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="phone" class="form-label">Phone Number</label>
+        <input type="text" class="form-control" id="phone" placeholder="Enter your phone number" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="date_from" class="form-label">Start Date</label>
+        <input type="date" class="form-control" id="date_from" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="date_to" class="form-label">End Date</label>
+        <input type="date" class="form-control" id="date_to" required>
+      </div>
+
+      <button type="submit" class="btn btn-success w-100">Book Now</button>
+    </form>
+
+    <div id="confirmation" class="mt-3" style="display:none;">
+      <div class="alert alert-success text-center">
+        Your booking request has been received! Your trip is confirmed.
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // التعامل مع إرسال الفورم
+  document.getElementById('bookingForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      this.style.display = 'none';
+      document.getElementById('confirmation').style.display = 'block';
+  });
+</script>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
